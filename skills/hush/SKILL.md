@@ -39,11 +39,19 @@ These are syntax examples; execute only the action the user requested. Access to
 
 `exec` inherits the current directory and environment; mapped variables override existing variables with the same names. Each invocation fetches and decrypts online. Credentials apply to that command and its descendants, so wrap each separate credential-dependent command. Profile selection controls which values are injected; it is not a server-side access restriction for the device.
 
-Arguments after `--` are literal; Hush does not add a shell. Use `./tool` for a local executable. If the task requires a shell expression, place it inside the wrapped command and use single quotes so expansion happens after injection:
+Hush passes arguments after `--` directly to the target; it does not add a shell. Use `./tool` for a local executable. The invoking shell expands unquoted or double-quoted `$VAR` before Hush runs, so those expressions cannot access values injected by Hush. Prefer tools that read authentication from their environment directly. If the task requires a shell expression, single-quote the child script so expansion happens after injection:
 
 ```sh
 hush exec github -- sh -c 'gh api user && gh api rate_limit'
 ```
+
+When diagnosing an apparently empty variable, first check the Profile's `env_name` mapping, then test inside the child shell without printing its value. For a Profile mapping `GH_TOKEN`:
+
+```sh
+hush exec github -- sh -c 'test -n "$GH_TOKEN"'
+```
+
+After the child starts, exit 0 confirms the variable is nonempty; exit 1 means unset or empty. Hush does not set variables in the invoking shell, so checking there after `exec` finishes does not verify injection.
 
 Hush preserves standard streams, terminal access, signals, and the target's exit status. Report the requested command's outcome; a successful connection check alone does not mean the task completed.
 
