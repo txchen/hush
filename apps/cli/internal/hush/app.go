@@ -63,6 +63,7 @@ func (a *App) Run(args []string) error {
 	root := flags("hush")
 	dir := root.String("config-dir", "", "credential directory")
 	helpFlag := root.Bool("help", false, "help")
+	root.BoolVar(helpFlag, "h", false, "help")
 	if root.Parse(args) != nil {
 		return errors.New("invalid global flags; run hush --help")
 	}

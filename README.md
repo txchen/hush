@@ -104,7 +104,7 @@ You can add more profiles, such as `cloudflare` with `CLOUDFLARE_API_TOKEN` and 
 ## Install the CLI
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/txchen/hush/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/txchen/hush/master/install.sh | bash
 hush version
 ```
 
@@ -116,7 +116,19 @@ The [CLI installation guide](apps/cli/README.md#installation) covers version pin
 
 The [Hush skill](skills/hush/SKILL.md) teaches agents to select a Profile, run commands with injected credentials, and handle connection failures without exposing secret values. It includes CLI installation and device enrollment guidance.
 
-Copy the complete `skills/hush/` directory into your agent's configured skills directory, or ask the agent to read `skills/hush/SKILL.md` from this checkout. The skill and its bundled reference can be used independently of this repository; installing the CLI does not automatically install the skill.
+Install the skill with the [Skills CLI](https://github.com/vercel-labs/skills) (requires Node.js and npm):
+
+```sh
+npx skills add txchen/hush --skill hush
+```
+
+Run this in the project where you want to use Hush and select your coding agent when prompted. For a global Codex installation:
+
+```sh
+npx skills add txchen/hush --skill hush --agent codex --global
+```
+
+This installs agent instructions and the bundled setup reference, not the Hush executable or credentials. Install the CLI separately, then connect the machine below. You can also copy the complete `skills/hush/` directory, including `references/`, into your agent's skills directory.
 
 ## Connect a machine
 

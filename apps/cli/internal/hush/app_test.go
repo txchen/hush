@@ -211,3 +211,15 @@ func TestInitExportsOnlyPublicRegistration(t *testing.T) {
 		t.Fatal("repeated setup changed public identity", err)
 	}
 }
+
+func TestShortHelpWithoutCredentials(t *testing.T) {
+	var output bytes.Buffer
+	app := DefaultApp("test")
+	app.Out = &output
+	if err := app.Run([]string{"--config-dir", filepath.Join(t.TempDir(), "missing"), "-h"}); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(output.String(), "Usage: hush") {
+		t.Fatal("missing usage output")
+	}
+}

@@ -91,25 +91,29 @@ func (c *Client) Key(ctx context.Context) (DeviceKey, []byte, string, error) {
 	return k, vek, rev, err
 }
 func (c *Client) Profiles(ctx context.Context) ([]Profile, error) {
+	profiles, _, err := c.profilesSnapshot(ctx)
+	return profiles, err
+}
+func (c *Client) profilesSnapshot(ctx context.Context) ([]Profile, string, error) {
 	var result struct {
 		Profiles []Profile `json:"profiles"`
 	}
-	_, err := c.get(ctx, "/profiles", &result)
+	revision, err := c.get(ctx, "/profiles", &result)
 	if err != nil {
-		return nil, err
+		return nil, "", err
 	}
 	if result.Profiles == nil || len(result.Profiles) > 100 {
-		return nil, errProtocol
+		return nil, "", errProtocol
 	}
 	ids, names := map[string]bool{}, map[string]bool{}
 	for _, p := range result.Profiles {
 		if err = validateProfile(p); err != nil || ids[p.ID] || names[p.Name] {
-			return nil, errProtocol
+			return nil, "", errProtocol
 		}
 		ids[p.ID] = true
 		names[p.Name] = true
 	}
-	return result.Profiles, nil
+	return result.Profiles, revision, nil
 }
 
 type SecretMetadata struct {
@@ -159,7 +163,7 @@ func validateProfile(p Profile) error {
 // or another write between requests causes a bounded restart from fresh inputs.
 func (c *Client) Environment(ctx context.Context, profile string) (map[string]string, error) {
 	for attempt := 0; attempt < 3; attempt++ {
-		profiles, err := c.Profiles(ctx)
+		profiles, profileRevision, err := c.profilesSnapshot(ctx)
 		if err != nil {
 			return nil, err
 		}
@@ -176,6 +180,10 @@ func (c *Client) Environment(ctx context.Context, profile string) (map[string]st
 		k, vek, keyRevision, err := c.Key(ctx)
 		if err != nil {
 			return nil, err
+		}
+		if profileRevision != keyRevision {
+			clear(vek)
+			continue
 		}
 		var bundle struct {
 			Profile Profile  `json:"profile"`

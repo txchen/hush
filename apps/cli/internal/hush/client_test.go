@@ -173,3 +173,42 @@ func TestBundleValidation(t *testing.T) {
 		})
 	}
 }
+
+func TestEnvironmentRetriesStaleProfileSelection(t *testing.T) {
+	for _, always := range []bool{false, true} {
+		t.Run(fmt.Sprint(always), func(t *testing.T) {
+			v := loadFixture(t)
+			lists, bundles := 0, 0
+			staleID := "55555555-5555-4555-8555-555555555555"
+			c, _ := testClient(t, func(w http.ResponseWriter, r *http.Request) {
+				switch r.URL.Path {
+				case "/api/v1/profiles":
+					lists++
+					p := fixtureProfile(v)
+					if always || lists == 1 {
+						p.ID = staleID
+						reply(w, map[string]any{"profiles": []Profile{p}}, 1)
+						return
+					}
+					reply(w, map[string]any{"profiles": []Profile{p}}, 2)
+				case "/api/v1/profiles/" + staleID + "/secrets":
+					t.Error("requested a Profile from a stale revision")
+					w.WriteHeader(http.StatusNotFound)
+				default:
+					if strings.HasSuffix(r.URL.Path, "/secrets") {
+						bundles++
+					}
+					serveFixture(t, w, r, v, 2)
+				}
+			})
+			env, err := c.Environment(context.Background(), "agent")
+			if always {
+				if err == nil || lists != 3 || bundles != 0 {
+					t.Fatalf("expected bounded retry without fetching stale bundles: %d %d %v", lists, bundles, err)
+				}
+			} else if err != nil || lists != 2 || bundles != 1 || env["TEST_TOKEN"] != v.Plaintext {
+				t.Fatalf("failed to recover from replaced Profile: %d %d %v", lists, bundles, err)
+			}
+		})
+	}
+}

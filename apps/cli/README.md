@@ -5,7 +5,7 @@ A read-only Go client for coding agents. It decrypts selected Profile secrets lo
 ## Installation
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/txchen/hush/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/txchen/hush/master/install.sh | bash
 hush version
 ```
 
@@ -16,8 +16,8 @@ Add `~/.local/bin` to `PATH` if prompted. Run the same command to upgrade; exist
 To select a release tag or an absolute install directory, set the variables on the **bash** side of the pipe:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/txchen/hush/main/install.sh | HUSH_VERSION=v0.0.1 bash
-curl -fsSL https://raw.githubusercontent.com/txchen/hush/main/install.sh | HUSH_INSTALL_DIR="$HOME/bin" bash
+curl -fsSL https://raw.githubusercontent.com/txchen/hush/master/install.sh | HUSH_VERSION=v0.0.1 bash
+curl -fsSL https://raw.githubusercontent.com/txchen/hush/master/install.sh | HUSH_INSTALL_DIR="$HOME/bin" bash
 ```
 
 For installation without running a downloaded script, follow the manual steps below. If `hush version` still shows an older installation, check `command -v hush` and adjust `PATH`.
@@ -97,7 +97,7 @@ For automated provisioning, a secret manager can pipe the token into `hush login
 
 ## Agent commands
 
-For reusable agent instructions, use the [Hush skill](../../skills/hush/SKILL.md). Copy its complete directory into your agent's configured skills directory, including `references/`.
+For reusable agent instructions, use the [Hush skill](../../skills/hush/SKILL.md). Install it with `npx skills add txchen/hush --skill hush` (Node.js/npm required), or copy its complete directory including `references/`. The skill does not install the CLI or enroll a device.
 
 ```sh
 hush status --json

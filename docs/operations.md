@@ -20,7 +20,7 @@ These commands update the Web admin and API together and reuse the existing data
 To update the CLI, rerun the installer, then check `hush version`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/txchen/hush/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/txchen/hush/master/install.sh | bash
 hush version
 ```
 

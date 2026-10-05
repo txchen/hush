@@ -84,7 +84,7 @@ Tag builds derive the version from `v<version>` and upload archives after servic
 
 ## Publish the CLI to GitHub Releases
 
-Commit the release changes to `main`, then create and push a new version tag:
+Commit the release changes to `master`, then create and push a new version tag:
 
 ```sh
 git tag -a v0.0.2 -m "Hush 0.0.2"
@@ -96,7 +96,7 @@ Use a new version for each release. Tags must have the form `vX.Y.Z` or `vX.Y.Z-
 Users install or upgrade with:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/txchen/hush/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/txchen/hush/master/install.sh | bash
 ```
 
 The installer resolves the latest release through `SHA256SUMS`, then downloads its exact version's archive and verifies the checksum before execution or installation. `HUSH_VERSION=v0.0.2` selects a specific release; `HUSH_INSTALL_DIR=/absolute/path` overrides `~/.local/bin`. See the [CLI guide](../apps/cli/README.md#installation).
