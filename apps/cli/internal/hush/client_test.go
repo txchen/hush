@@ -212,3 +212,66 @@ func TestEnvironmentRetriesStaleProfileSelection(t *testing.T) {
 		})
 	}
 }
+
+func TestKeyAcceptsWeakRevisionETag(t *testing.T) {
+	v := loadFixture(t)
+	c, _ := testClient(t, func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("ETag", `W/"2"`)
+		json.NewEncoder(w).Encode(v.key())
+	})
+	_, vek, revision, err := c.Key(context.Background())
+	defer clear(vek)
+	if err != nil || revision != `"2"` {
+		t.Fatalf("valid key response rejected: revision=%q error=%v", revision, err)
+	}
+}
+
+func TestRevisionHeaderSurvivesETagRemoval(t *testing.T) {
+	v := loadFixture(t)
+	for _, revision := range []string{"2", "", "0", "01", "invalid", "9007199254740992"} {
+		t.Run(revision, func(t *testing.T) {
+			c, _ := testClient(t, func(w http.ResponseWriter, r *http.Request) {
+				w.Header().Set("Content-Type", "application/json")
+				if revision != "" {
+					w.Header().Set("X-Hush-Revision", revision)
+				}
+				json.NewEncoder(w).Encode(v.key())
+			})
+			_, vek, got, err := c.Key(context.Background())
+			defer clear(vek)
+			if revision == "2" {
+				if err != nil || got != `"2"` {
+					t.Fatalf("lost explicit revision: %q %v", got, err)
+				}
+			} else if err == nil {
+				t.Fatal("accepted missing or invalid revision")
+			}
+		})
+	}
+}
+
+func TestEnvironmentNormalizesTransportRevisions(t *testing.T) {
+	v := loadFixture(t)
+	requests := 0
+	c, _ := testClient(t, func(w http.ResponseWriter, r *http.Request) {
+		requests++
+		recorded := httptest.NewRecorder()
+		serveFixture(t, recorded, r, v, 2)
+		for name, values := range recorded.Header() {
+			w.Header()[name] = values
+		}
+		switch r.URL.Path {
+		case "/api/v1/profiles":
+			w.Header().Set("ETag", `W/"2"`)
+		case "/api/v1/devices/self/key":
+			w.Header().Del("ETag")
+			w.Header().Set("X-Hush-Revision", "2")
+		}
+		w.Write(recorded.Body.Bytes())
+	})
+	env, err := c.Environment(context.Background(), "agent")
+	if err != nil || requests != 3 || env["TEST_TOKEN"] != v.Plaintext {
+		t.Fatalf("transport transformation caused a false revision conflict: requests=%d error=%v", requests, err)
+	}
+}

@@ -9,6 +9,7 @@ import (
 	"mime"
 	"net/http"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -70,8 +71,19 @@ func (c *Client) get(ctx context.Context, path string, dest any) (string, error)
 	if !utf8.Valid(b) || json.Unmarshal(b, dest) != nil {
 		return "", errors.New("service returned invalid JSON")
 	}
-	revision := resp.Header.Get("ETag")
+	// ETag describes a wire representation: proxies may weaken or strip it
+	// when compressing JSON. Prefer the application's independent revision.
+	revision := resp.Header.Get("X-Hush-Revision")
+	if revision != "" {
+		revision = `"` + revision + `"`
+	} else {
+		revision = strings.TrimPrefix(resp.Header.Get("ETag"), "W/")
+	}
 	if !revisionPattern.MatchString(revision) {
+		return "", errors.New("service response has no valid vault revision")
+	}
+	number, err := strconv.ParseUint(revision[1:len(revision)-1], 10, 64)
+	if err != nil || number > 9007199254740991 {
 		return "", errors.New("service response has no valid vault revision")
 	}
 	return revision, nil

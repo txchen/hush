@@ -116,7 +116,7 @@ All endpoints are under `/api/v1`; see [OpenAPI](../contracts/openapi.yaml). Run
 
 - Owner writes require the configured `Origin`, `X-Hush-Request: 1`, and `If-Match: "<revision>"`. Initialization uses revision `"0"`.
 - JSON endpoints require `Content-Type: application/json`; delete and soft-revoke endpoints have no body.
-- Reads expose the vault revision through `ETag`. API responses use `Cache-Control: no-store`.
+- Reads expose the vault revision through `X-Hush-Revision` (decimal) and `ETag` (quoted). Clients prefer the independent revision header because proxies can weaken or remove ETags during compression. API responses use `Cache-Control: no-store, no-transform`.
 - Every vault-content, device, or key-wrapping mutation checks and advances one revision atomically. Audit and last-seen updates do not advance it.
 - Stale writes return `409`. Fetch a fresh snapshot and rebuild encryption; never blindly replay a rotation. After a network timeout, inspect current state before deciding whether a write committed.
 - Rotation replaces every current secret and the master/device wraps for all remaining active devices in one transaction. Incomplete submissions are rejected.

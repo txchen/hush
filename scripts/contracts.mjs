@@ -138,6 +138,11 @@ function route(path, method, operationId, summary, response, input, owner = meth
       description: "Success. Never contains plaintext secrets or private keys.",
       headers: {
         ETag: { description: "Quoted vault revision when a vault exists.", schema: text },
+        "X-Hush-Revision": {
+          description:
+            "Decimal vault revision, independent of HTTP representation transformations.",
+          schema: text,
+        },
         "Cache-Control": { schema: { const: "no-store" } },
       },
       content: { "application/json": { schema: response } },

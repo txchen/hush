@@ -119,6 +119,8 @@ async function enroll(revision = 1, clientId = "machine.access") {
     },
   });
   expect(response.status).toBe(200);
+  expect(response.headers.get("X-Hush-Revision")).toBe(String(revision + 1));
+  expect(response.headers.get("ETag")).toBe(`"${revision + 1}"`);
   return id;
 }
 async function addSecret(revision: number, name = "TOKEN") {
@@ -327,6 +329,8 @@ describe("read-only devices", () => {
       headers: { "X-Device-Id": uuid() },
     });
     expect(own.status).toBe(200);
+    expect(own.headers.get("X-Hush-Revision")).toBe("2");
+    expect(own.headers.get("ETag")).toBe('"2"');
     expect(await own.json()).toMatchObject({ device_id: id, wrapped_vek: wrapped() });
     for (const path of [
       "/vault/recovery",
@@ -504,7 +508,7 @@ describe("encrypted records and profiles", () => {
     ).toBe(200);
     const response = await request(`/profiles/${id}/secrets`, { token: deviceToken });
     expect(response.headers.get("ETag")).toBe('"5"');
-    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    expect(response.headers.get("Cache-Control")).toBe("no-store, no-transform");
     expect(await response.json()).toMatchObject({ secrets: [{ id: first.id }] });
     expect((await request(`/secrets/${first.id}`, { method: "DELETE", revision: 5 })).status).toBe(
       409,

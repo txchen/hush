@@ -16,7 +16,7 @@ app.use("*", async (c, next) => {
   const requestId = crypto.randomUUID();
   c.set("requestId", requestId);
   c.header("X-Request-Id", requestId);
-  c.header("Cache-Control", "no-store");
+  c.header("Cache-Control", "no-store, no-transform");
   c.header("X-Content-Type-Options", "nosniff");
   c.header("Referrer-Policy", "no-referrer");
   await next();
@@ -61,7 +61,10 @@ api.use("*", async (c, next) => {
     requireCondition(device?.status === "active", 403, "device_not_authorized");
     c.set("actor", { role: "device", deviceId: device.id });
   }
-  if (state) c.header("ETag", `"${state.vault.revision}"`);
+  if (state) {
+    c.header("ETag", `"${state.vault.revision}"`);
+    c.header("X-Hush-Revision", String(state.vault.revision));
+  }
   await next();
 });
 

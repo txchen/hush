@@ -88,5 +88,6 @@ export async function body<T extends z.ZodType>(
 
 export function revisionResponse(c: AppContext, revision: number) {
   c.header("ETag", `"${revision}"`);
+  c.header("X-Hush-Revision", String(revision));
   return c.json({ revision });
 }

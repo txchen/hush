@@ -15,7 +15,7 @@ paths:
       operationId: getVault
       summary: Read public vault metadata
       security: &a4
-        - &a1
+        - &a2
           AccessSession: []
         - AccessClientId: []
           AccessClientSecret: []
@@ -26,8 +26,12 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: &a2
+              schema: &a1
                 type: string
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -99,7 +103,7 @@ paths:
       operationId: initializeVault
       summary: Initialize the single vault
       security: &a3
-        - *a1
+        - *a2
       parameters:
         - name: If-Match
           in: header
@@ -112,7 +116,7 @@ paths:
           in: header
           required: true
           description: Must equal configured ADMIN_ORIGIN.
-          schema: *a2
+          schema: *a1
         - name: X-Hush-Request
           in: header
           required: true
@@ -124,7 +128,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -210,7 +218,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -290,7 +302,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -375,7 +391,7 @@ paths:
           in: header
           required: true
           description: Must equal configured ADMIN_ORIGIN.
-          schema: *a2
+          schema: *a1
         - name: X-Hush-Request
           in: header
           required: true
@@ -387,7 +403,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -478,7 +498,7 @@ paths:
           in: header
           required: true
           description: Must equal configured ADMIN_ORIGIN.
-          schema: *a2
+          schema: *a1
         - name: X-Hush-Request
           in: header
           required: true
@@ -490,7 +510,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -576,7 +600,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -670,7 +698,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -760,7 +792,7 @@ paths:
           in: header
           required: true
           description: Must equal configured ADMIN_ORIGIN.
-          schema: *a2
+          schema: *a1
         - name: X-Hush-Request
           in: header
           required: true
@@ -772,7 +804,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -868,7 +904,7 @@ paths:
           in: header
           required: true
           description: Must equal configured ADMIN_ORIGIN.
-          schema: *a2
+          schema: *a1
         - name: X-Hush-Request
           in: header
           required: true
@@ -880,7 +916,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -960,7 +1000,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -1054,7 +1098,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -1144,7 +1192,7 @@ paths:
           in: header
           required: true
           description: Must equal configured ADMIN_ORIGIN.
-          schema: *a2
+          schema: *a1
         - name: X-Hush-Request
           in: header
           required: true
@@ -1156,7 +1204,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -1252,7 +1304,7 @@ paths:
           in: header
           required: true
           description: Must equal configured ADMIN_ORIGIN.
-          schema: *a2
+          schema: *a1
         - name: X-Hush-Request
           in: header
           required: true
@@ -1264,7 +1316,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -1350,7 +1406,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -1441,7 +1501,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -1533,7 +1597,7 @@ paths:
           in: header
           required: true
           description: Must equal configured ADMIN_ORIGIN.
-          schema: *a2
+          schema: *a1
         - name: X-Hush-Request
           in: header
           required: true
@@ -1545,7 +1609,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -1633,7 +1701,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -1719,7 +1791,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -1810,7 +1886,7 @@ paths:
           in: header
           required: true
           description: Must equal configured ADMIN_ORIGIN.
-          schema: *a2
+          schema: *a1
         - name: X-Hush-Request
           in: header
           required: true
@@ -1822,7 +1898,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -1919,7 +1999,7 @@ paths:
           in: header
           required: true
           description: Must equal configured ADMIN_ORIGIN.
-          schema: *a2
+          schema: *a1
         - name: X-Hush-Request
           in: header
           required: true
@@ -1931,7 +2011,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -2017,7 +2101,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -2109,7 +2197,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -2219,7 +2311,11 @@ paths:
           headers:
             ETag:
               description: Quoted vault revision when a vault exists.
-              schema: *a2
+              schema: *a1
+            X-Hush-Revision:
+              description: Decimal vault revision, independent of HTTP representation
+                transformations.
+              schema: *a1
             Cache-Control:
               schema:
                 const: no-store
@@ -2228,7 +2324,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  table: *a2
+                  table: *a1
                   columns:
                     type: array
                     items:
@@ -2236,8 +2332,8 @@ paths:
                       properties:
                         cid:
                           type: integer
-                        name: *a2
-                        type: *a2
+                        name: *a1
+                        type: *a1
                         notnull:
                           type: integer
                         dflt_value: {}
@@ -2983,7 +3079,7 @@ components:
     Recovery:
       type: object
       properties:
-        vault_id: *a2
+        vault_id: *a1
         revision: *a23
         vek_version: *a23
         kdf: *a21
@@ -2998,8 +3094,8 @@ components:
     DeviceKey:
       type: object
       properties:
-        device_id: *a2
-        vault_id: *a2
+        device_id: *a1
+        vault_id: *a1
         vek_version: *a23
         wrapped_vek: *a18
       required:
@@ -3016,8 +3112,8 @@ components:
           enum:
             - owner
             - device
-        actor_id: *a2
-        action: *a2
+        actor_id: *a1
+        action: *a1
         resource_id:
           type:
             - string
@@ -3037,8 +3133,8 @@ components:
         error:
           type: object
           properties:
-            code: *a2
-            request_id: *a2
+            code: *a1
+            request_id: *a1
           required:
             - code
             - request_id
