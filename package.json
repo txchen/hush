@@ -1,5 +1,6 @@
 {
   "name": "hush",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "workspaces": [
     "apps/service",

@@ -1,5 +1,8 @@
 # Hush
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
+
 A personal secret vault for coding agents. Deploy it to your Cloudflare account, manage secrets in your browser, and give commands the credentials they need:
 
 ```sh
@@ -174,3 +177,7 @@ Read [How Hush encryption works](docs/encryption.md) for the key flow and securi
 - [Updates, backups, and troubleshooting](docs/operations.md)
 - [Development and testing](docs/development.md)
 - [API contract](contracts/openapi.yaml)
+
+## License
+
+Licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (`LicenseRef-MITNC-1.0`).
